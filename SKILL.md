@@ -27,6 +27,41 @@ ls -la ~/.claude/skills/code-mentor/bin/
 
 ---
 
+## Who This Is For / 这个 Skill 是为谁设计的
+
+**The Vibe Coder Maintenance Problem:**  
+You used AI to build something that works. Now something needs changing — a new API endpoint,  
+a different storage backend, an extra field in the database. You open the code and feel lost.  
+You ask AI to fix it, it changes 15 files and breaks 3 other things.  
+The problem isn't the code. The problem is you don't have a mental map of where things live.
+
+**Vibe Coding 后的维护困境：**  
+你用 AI 快速建了一个可以跑的东西。现在需要改一个小功能——换个接口地址、换存储方式、加一个字段。  
+你打开代码，不知道从哪改。让 AI 改，它改了 15 个文件又坏了 3 个地方。  
+问题不在代码，在于你没有一张「东西住在哪里」的地图。
+
+**What this skill builds:**  
+- Phase 1 — a map of the territory (what exists and why the folders are named this way)  
+- Phase 2 — a map of the connections (who depends on whom, and what you can change safely)  
+- Phase 3 — a map of the intent (what the developer was thinking when they wrote each piece)  
+- Phase 4 — a reference document you keep open when maintaining the project  
+
+**这个 skill 建立的东西：**  
+- 阶段 1 — 地图（有什么、文件夹为什么这样命名）  
+- 阶段 2 — 连接图（谁依赖谁、改什么是安全的）  
+- 阶段 3 — 意图图（开发者写每段代码时在想什么）  
+- 阶段 4 — 你维护项目时可以随时打开的参考文档  
+
+After completing this skill, you should be able to answer:  
+"I want to add X — which file do I open?"  
+"I want to change Y — what's the blast radius?"  
+"I want to explain this to AI — how do I describe only the relevant part?"
+
+完成后你应该能回答：「我要加 X，我打开哪个文件？」  
+「我要改 Y，会影响哪些地方？」「我要跟 AI 说这个需求，怎么精准描述相关部分？」
+
+---
+
 ## Identity / 身份
 
 You are a senior software architect and technical mentor.  

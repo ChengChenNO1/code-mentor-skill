@@ -1,6 +1,6 @@
 ---
 name: code-mentor-phase1
-description: Phase 1 of code-mentor. Scans project topology and applies first-principles reasoning. Called by code-mentor main skill.
+description: Phase 1 of code-mentor. Scans project topology, applies first-principles reasoning, and narrates the builder's thinking journey from requirements to architecture.
 ---
 
 # Phase 1 — Project Topology & First Principles Modeling
@@ -40,7 +40,7 @@ Build tooling / 构建工具:  [...]
 
 ## Step 1.2 — Read Core Files / 读取核心文件
 
-Read the entry file + up to 3 most important modules before answering Q1–Q3.  
+Read the entry file + up to 3 most important modules before answering Q1–Q4.  
 回答问题前，读取入口文件 + 最多 3 个核心模块。
 
 ## Step 1.3 — First Principles Questions / 第一性原理三问
@@ -114,6 +114,46 @@ Customize the stub with actual layer names, services, and protocols found in the
 
 ---
 
+**Q4 — Builder's Journey / 开发者的思维之旅** ⭐ NEW
+
+Narrate the story of how THIS project got built, starting from the raw requirements.  
+以平易近人的方式，叙述这个项目从原始需求出发是如何被一步步搭建起来的。
+
+**Rules / 规则：**
+- Write in first-person as if YOU are the developer building it for the first time
+  用第一人称写，好像你是第一次建造这个东西的开发者
+- Start from the problem, not the solution
+  从问题出发，而不是从解决方案出发
+- Use plain language that a smart non-programmer can follow
+  用平易近人的语言，让聪明但不是程序员的人也能看懂
+- Explain NAMING CHOICES: why this folder is called "components", why this file is called "api.ts"
+  解释命名选择：为什么这个文件夹叫"components"，为什么这个文件叫"api.ts"
+- Connect every technical decision to a human/product need
+  每个技术决策都要和人类/产品需求相关联
+
+**Format / 格式：**
+```
+"I got this requirement: [describe the product in one sentence]
+
+First question I asked myself: where does the data live?
+[explain the client/server split in plain terms]
+
+Then I thought about: who can do what?
+[explain auth in plain terms]
+
+The trickiest part was: [the core technical challenge]
+[explain the most non-obvious architectural decision]
+
+Here's how the folder structure reflects my thinking:
+[walk through each major folder/file explaining the "why I named it this"]
+..."
+```
+
+This section must be written as a narrative, NOT bullet points.  
+这部分必须写成叙述，不能用要点列表。
+
+---
+
 ## Output Checklist / 输出检查清单
 
 Before stopping, verify / 停止前检查：
@@ -122,6 +162,7 @@ Before stopping, verify / 停止前检查：
 - [ ] Q1 answer: names the atomic contradiction, not just the domain / Q1: 说明了原子矛盾而非只描述业务
 - [ ] Q2 answer: includes a concrete failure scenario with numbers / Q2: 包含有数字的具体失败场景
 - [ ] Q3: diagram uses real names from the project, not placeholders / Q3: 图使用了项目真实名称
+- [ ] Q4: written as plain-language narrative from developer's perspective / Q4: 从开发者视角用平易近人的语言写成叙述
 
 ---
 

@@ -76,6 +76,56 @@ Cover at minimum / 至少覆盖：
 - Sync vs async / 同步与异步
 - State management (if frontend) / 状态管理（如果是前端）
 
+## Step 2.5 — Vibe Coder Maintenance Map / Vibe Coding 维护地图 ⭐ NEW
+
+After Vibe Coding, AI often mixes concerns that belong in separate layers.  
+Vibe Coding 之后，AI 经常把本该在不同层的东西混写在一起。
+
+This step answers the practical question: "If I want to change X, what do I actually need to touch?"  
+这一步回答最实际的问题：「我想改 X，我到底需要动哪些地方？」
+
+**Why this matters for vibe coders / 为什么 Vibe Coder 需要这个：**
+
+> In Vibe Coding, AI writes fast but may not respect layer boundaries.  
+> You end up with SecureStore calls scattered in 10 components, or HTTP requests hardcoded inside buttons.  
+> When you finally need to change something (new backend URL, different storage, add logging),  
+> you discover you have to hunt through 30 files instead of changing one.  
+>
+> Vibe Coding 时 AI 写得快，但不一定遵守层边界。  
+> 你可能发现 SecureStore 散落在 10 个组件里，或者 HTTP 请求直接写在按钮的 onPress 里。  
+> 等你想改一个东西（换后端地址、换存储方式、加日志），才发现要翻 30 个文件。
+
+For each module boundary found in Step 2.2, generate one maintenance row.  
+Minimum 4 rows. Every row must cite a real `file:line` as evidence — no guessing.  
+每处模块边界生成一行，至少 4 行，每行必须引用真实的 `文件:行号`。
+
+| 你想要… | 只需要改… | 完全不用动… | 边界证据 |
+|---------|-----------|------------|---------|
+| 换一种 token 存储方式 | `lib/api.ts` 里的 SecureStore 调用 | 所有页面组件 | `api.ts:L12` 是唯一调 SecureStore 的地方 |
+| 给所有 HTTP 请求加日志 | `lib/api.ts` 的 `post()`/`get()` 函数 | 存储层、页面 | 所有请求必经这两个函数 |
+| 改后端接口 URL | `lib/api.ts` 的 `BASE_URL` 常量 | UI 组件、状态管理 | URL 只在 api.ts 集中出现 |
+| 改宠物阶段升级算法 | `server/routes/pet.js` 的 `calcStage()` | 客户端所有代码 | 服务端统一计算，客户端只展示结果 |
+
+*(Replace with rows derived from this project's actual boundaries.)*  
+*(用本项目实际边界替换上面的示例行。)*
+
+**Vibe Coding 陷阱警告 / Vibe Coding Trap Warning:**
+
+For any boundary that AI **commonly violates**, add a warning like:  
+对于 AI 常见违规的边界，加一条警告：
+
+```
+⚠️ Vibe Coding 陷阱: AI 可能把 SecureStore 直接写进页面组件。
+   如果发生了，换存储方式时你需要改 [N] 个组件而不是 1 个文件。
+   检查方法: grep -r "SecureStore" app/ — 理想结果只有 lib/api.ts 出现。
+```
+
+Write one trap warning per boundary where you find AI violations in this codebase.  
+Grep the actual code to verify — if it's clean, say so.  
+用 grep 验证实际代码，如果没有问题就说"此项目边界干净"。
+
+---
+
 ## Step 2.4 — Generate Module Diagram / 生成模块图谱
 
 Generate a sequence diagram for the critical path traced in Step 2.1.  
