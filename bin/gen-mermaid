@@ -1,0 +1,69 @@
+#!/usr/bin/env bash
+# gen-mermaid — Generates a Mermaid diagram stub from scan-project output
+# Usage: gen-mermaid <type> [project_root]
+#   type: flowchart | sequence | er
+# Output: Mermaid markdown to stdout
+
+set -euo pipefail
+
+TYPE="${1:-flowchart}"
+ROOT="${2:-.}"
+
+case "$TYPE" in
+  flowchart)
+    cat <<'EOF'
+```mermaid
+graph TD
+    UI[UI Layer] -->|HTTP/WS| API[API Gateway]
+    API -->|validates| Auth[Auth Middleware]
+    Auth -->|authorized| SVC[Service Layer]
+    SVC -->|read/write| DB[(Database)]
+    SVC -->|async| Queue[Message Queue]
+    Queue -->|consume| Worker[Background Worker]
+    SVC -->|call| Ext[External APIs]
+```
+EOF
+    ;;
+  sequence)
+    cat <<'EOF'
+```mermaid
+sequenceDiagram
+    participant Client
+    participant API
+    participant Service
+    participant DB
+    Client->>API: Request + JWT
+    API->>API: Validate token
+    API->>Service: Authorized call
+    Service->>DB: Query
+    DB-->>Service: Result
+    Service-->>API: Response DTO
+    API-->>Client: JSON response
+```
+EOF
+    ;;
+  er)
+    cat <<'EOF'
+```mermaid
+erDiagram
+    USER {
+        string id PK
+        string email
+        string passwordHash
+        datetime createdAt
+    }
+    SESSION {
+        string id PK
+        string userId FK
+        string token
+        datetime expiresAt
+    }
+    USER ||--o{ SESSION : "has"
+```
+EOF
+    ;;
+  *)
+    echo "Unknown type: $TYPE. Use: flowchart | sequence | er" >&2
+    exit 1
+    ;;
+esac
